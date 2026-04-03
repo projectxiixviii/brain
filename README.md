@@ -1,48 +1,39 @@
 # brain
 
-Your second brain. Dump everything into `INBOX.md`. Ask Claude to organize.
+Second brain system. Dump raw thoughts into `INBOX.md` via the web interface. Ask Claude to organize on demand.
 
-## Quick Capture
+## Usage
 
-### From your computer (terminal)
-```bash
-# Add this alias to your .bashrc or .zshrc:
-alias brain='cd ~/brain && echo -e "\n$(date +"%b %-d %I:%M%p") — $*" >> INBOX.md && git add -A && git commit -m "dump" && git push'
-
-# Then just:
-brain "idea for the app: add dark mode toggle"
-brain "remember to call dentist tomorrow"
-brain "that article about distributed systems was interesting"
-```
+### Web interface (primary)
+Open `index.html` locally or visit the GitHub Pages URL. Type a thought, hit **dump it** (or `Ctrl+Enter` / `Cmd+Enter`). It auto-timestamps and syncs to this repo.
 
 ### From your phone
-1. Open GitHub mobile app
-2. Navigate to this repo → INBOX.md
-3. Tap the pencil icon to edit
-4. Add your thought at the top (below the ---)
-5. Commit
+Same URL on mobile — it's responsive. Or use the GitHub mobile app to edit `INBOX.md` directly.
 
-### Even faster on phone (iOS Shortcut)
-You can create a Siri Shortcut that:
-1. Asks for text input
-2. Uses the GitHub API to append to INBOX.md
-3. Done in one tap + voice/type
+### From terminal
+```bash
+cd C:\claude\brain
+echo. >> INBOX.md && echo %date% — your thought here >> INBOX.md
+git add -A && git commit -m "dump" && git push
+```
 
 ## Files
 
 | File | Purpose | Who writes it |
 |------|---------|--------------|
-| `INBOX.md` | Raw brain dump. Just throw stuff here. | You |
+| `INBOX.md` | Raw brain dump — just throw stuff here | You |
 | `HOTLIST.md` | 5-7 things that matter right now | Claude |
-| `COMPILED.md` | Organized view of everything | Claude |
+| `COMPILED.md` | Organized view of everything by theme | Claude |
 | `ICEBOX.md` | Someday/maybe parking lot | Claude |
+| `index.html` | Web capture interface | — |
 
-## How to use with Claude
+## Processing with Claude
 
-When you want things organized, just tell Claude:
+Open Cowork, share the `C:\claude\brain` folder, and say any of:
+
 - "process my brain dump"
-- "what's in my brain?"
+- "what's in my brain about [topic]?"
 - "update my hot list"
 - "compile everything"
 
-Claude will read your repo, organize entries, and update the files.
+Claude reads `INBOX.md`, categorizes entries, updates `HOTLIST.md`, `COMPILED.md`, and `ICEBOX.md`.
